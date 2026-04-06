@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiggleLab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #FAFAFA;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 40px;
+            border-bottom: 1px solid #E0E0E0;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-giggle {
+            color: #FFBB00;
+        }
+
+        .logo-lab {
+            color: #333;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 40px;
+        }
+
+        .input-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section-label {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .dropdown {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            font-size: 15px;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23666' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            transition: border-color 0.2s;
+        }
+
+        .dropdown:hover,
+        .dropdown:focus {
+            border-color: #FFBB00;
+            outline: none;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            font-size: 15px;
+            min-height: 180px;
+            resize: vertical;
+            font-family: inherit;
+            line-height: 1.6;
+            transition: border-color 0.2s;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #FFBB00;
+        }
+
+        .center-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .emoji-display {
+            background: #FFF8E1;
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            box-shadow: 0 8px 24px rgba(255, 187, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .emoji-display:hover {
+            transform: scale(1.05);
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tone-header {
+            font-size: 16px;
+            color: #999;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .emoji-option {
+            background: #F5F5F5;
+            border: 3px solid transparent;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            aspect-ratio: 1;
+        }
+
+        .emoji-option:hover {
+            background: #FFF8E1;
+            border-color: #FFBB00;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(255, 187, 0, 0.2);
+        }
+
+        .emoji-option.selected {
+            background: #FFBB00;
+            border-color: #FFBB00;
+            box-shadow: 0 4px 12px rgba(255, 187, 0, 0.3);
+        }
+
+        .emoji-option .emoji {
+            font-size: 56px;
+            line-height: 1;
+        }
+
+        .action-button {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            padding: 18px 32px;
+            background: #FFBB00;
+            color: #333;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(255, 187, 0, 0.3);
+        }
+
+        .action-button:hover {
+            background: #FFA500;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 187, 0, 0.4);
+        }
+
+        .action-button:active {
+            transform: translateY(0);
+        }
+
+        .action-button:disabled {
+            background: #CCC;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .results-panel {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .results-panel.visible {
+            display: block;
+        }
+
+        .result-item {
+            background: #F5F5F5;
+            border-left: 4px solid #FFBB00;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .result-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-text {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .center-panel {
+                min-height: 300px;
+            }
+
+            .emoji-display {
+                width: 160px;
+                height: 160px;
+                font-size: 96px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <span class="logo-giggle">GIGGLE</span><span class="logo-lab">LAB</span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Left Panel -->
+        <div class="panel left-panel">
+            <div>
+                <div class="section-label">Choose ur original language!</div>
+                <select class="dropdown" id="languageSelect">
+                    <option value="english">English</option>
+                    <option value="spanish">Spanish</option>
+                    <option value="french">French</option>
+                    <option value="german">German</option>
+                    <option value="japanese">Japanese</option>
+                    <option value="korean">Korean</option>
+                    <option value="chinese">Chinese</option>
+                </select>
+            </div>
+
+            <div>
+                <textarea
+                    class="text-input"
+                    id="textInput"
+                    placeholder="I haven't eaten since morning, so I'm hungry. Maybe we can get something to eat soon?"
+                ></textarea>
+            </div>
+        </div>
+
+        <!-- Center Panel -->
+        <div class="panel center-panel">
+            <div class="emoji-display" id="emojiDisplay">
+                😂
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="panel right-panel">
+            <div class="tone-header">Choose ur tone!</div>
+            <div class="emoji-grid">
+                <div class="emoji-option" data-emoji="😉">
+                    <span class="emoji">😉</span>
+                </div>
+                <div class="emoji-option" data-emoji="😂">
+                    <span class="emoji">😂</span>
+                </div>
+                <div class="emoji-option" data-emoji="😅">
+                    <span class="emoji">😅</span>
+                </div>
+                <div class="emoji-option selected" data-emoji="🤣">
+                    <span class="emoji">🤣</span>
+                </div>
+                <div class="emoji-option" data-emoji="😍">
+                    <span class="emoji">😍</span>
+                </div>
+                <div class="emoji-option" data-emoji="🥰">
+                    <span class="emoji">🥰</span>
+                </div>
+                <div class="emoji-option" data-emoji="😘">
+                    <span class="emoji">😘</span>
+                </div>
+                <div class="emoji-option" data-emoji="🤭">
+                    <span class="emoji">🤭</span>
+                </div>
+            </div>
+            <button class="action-button" id="giggleButton">Get giggling!</button>
+        </div>
+
+        <!-- Results Panel (appears after generation) -->
+        <div class="panel results-panel" id="resultsPanel">
+            <h2 style="margin-bottom: 20px; color: #333; font-size: 20px;">Your Giggle Variations:</h2>
+            <div id="resultsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const emojiOptions = document.querySelectorAll('.emoji-option');
+        const emojiDisplay = document.getElementById('emojiDisplay');
+        const giggleButton = document.getElementById('giggleButton');
+        const textInput = document.getElementById('textInput');
+        const languageSelect = document.getElementById('languageSelect');
+
+        let selectedEmoji = '🤣';
+
+        // Handle emoji selection
+        emojiOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from all options
+                emojiOptions.forEach(opt => opt.classList.remove('selected'));
+
+                // Add selected class to clicked option
+                option.classList.add('selected');
+
+                // Update selected emoji
+                selectedEmoji = option.dataset.emoji;
+
+                // Update center display
+                emojiDisplay.textContent = selectedEmoji;
+            });
+        });
+
+        // Handle button click
+        giggleButton.addEventListener('click', async () => {
+            const text = textInput.value.trim();
+            const language = languageSelect.value;
+
+            if (!text) {
+                alert('Please enter some text first!');
+                return;
+            }
+
+            // Disable button and show loading state
+            giggleButton.disabled = true;
+            giggleButton.textContent = 'Generating...';
+
+            const resultsPanel = document.getElementById('resultsPanel');
+            const resultsContainer = document.getElementById('resultsContainer');
+
+            // Show loading
+            resultsContainer.innerHTML = '<div class="loading">Creating your giggle variations...</div>';
+            resultsPanel.classList.add('visible');
+
+            try {
+                // Call the backend API
+                const response = await fetch('http://localhost:3000/api/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text,
+                        language,
+                        emoji: selectedEmoji
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Display results
+                resultsContainer.innerHTML = data.variations.map(variation => `
+                    <div class="result-item">
+                        <div class="result-label">${variation.label}</div>
+                        <div class="result-text">${variation.text}</div>
+                    </div>
+                `).join('');
+
+                // Scroll to results
+                resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            } catch (error) {
+                console.error('Error:', error);
+                resultsContainer.innerHTML = `
+                    <div class="result-item" style="border-left-color: #ff4444;">
+                        <div class="result-label">Error</div>
+                        <div class="result-text">
+                            Failed to generate variations. Make sure the server is running!<br>
+                            <small style="color: #999; margin-top: 8px; display: block;">
+                                Error: ${error.message}
+                            </small>
+                        </div>
+                    </div>
+                `;
+            } finally {
+                // Re-enable button
+                giggleButton.disabled = false;
+                giggleButton.textContent = 'Get giggling!';
+            }
+        });
+
+        // Add some interactivity to the display emoji
+        emojiDisplay.addEventListener('click', () => {
+            emojiDisplay.style.transform = 'scale(1.1) rotate(10deg)';
+            setTimeout(() => {
+                emojiDisplay.style.transform = 'scale(1) rotate(0deg)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
